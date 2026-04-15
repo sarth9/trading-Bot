@@ -1,0 +1,26 @@
+2026-04-16 02:32:32,859 | INFO | trading_bot | Validated CLI input | symbol=BTCUSDT side=BUY order_type=MARKET quantity=0.001 price=None
+2026-04-16 02:32:34,864 | INFO | trading_bot | Initialized Binance Futures Testnet client successfully.
+2026-04-16 02:32:34,867 | INFO | trading_bot | Sending order request to Binance: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.001}
+2026-04-16 02:32:35,202 | ERROR | trading_bot | Binance API/request error during order creation.
+Traceback (most recent call last):
+  File "D:\VS code\trading_bot\bot\client.py", line 58, in create_order
+    response = self.client.futures_create_order(**kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\VS code\trading_bot\.venv\Lib\site-packages\binance\client.py", line 6504, in futures_create_order
+    return self._request_futures_api('post', 'order', True, data=params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\VS code\trading_bot\.venv\Lib\site-packages\binance\client.py", line 383, in _request_futures_api
+    return self._request(method, uri, signed, True, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\VS code\trading_bot\.venv\Lib\site-packages\binance\client.py", line 359, in _request
+    return self._handle_response(self.response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\VS code\trading_bot\.venv\Lib\site-packages\binance\client.py", line 368, in _handle_response
+    raise BinanceAPIException(response, response.status_code, response.text)
+binance.exceptions.BinanceAPIException: APIError(code=-2014): API-key format invalid.
+2026-04-16 02:32:35,209 | ERROR | trading_bot | Binance client error: Binance order failed: APIError(code=-2014): API-key format invalid.
+2026-04-16 02:39:16,433 | INFO | trading_bot | Validated CLI input | mode=MOCK symbol=BTCUSDT side=BUY order_type=MARKET quantity=0.001 price=None
+2026-04-16 02:39:16,433 | INFO | trading_bot | Initialized MOCK Binance Futures client successfully.
+2026-04-16 02:39:16,433 | INFO | trading_bot | Sending MOCK order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.001}
+2026-04-16 02:39:16,433 | INFO | trading_bot | Received MOCK order response: {'orderId': 1776287356433, 'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'status': 'FILLED', 'executedQty': '0.001', 'avgPrice': '65000.12', 'price': '0', 'timeInForce': 'GTC', 'transactTime': 1776287356433, 'mockMode': True}
+2026-04-16 02:39:16,433 | INFO | trading_bot | Order processed successfully with orderId=1776287356433
